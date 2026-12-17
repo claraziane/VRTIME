@@ -9,13 +9,19 @@ clear all;
 clc;
 
 % Declare paths
+%[ret, Computer] = system('hostname');
+%if strfind(Computer, '2') == 22
+    addpath('/Users/claraziane/Documents/MATLAB/eeglab2021.1/')
+    chanStr = '/Users/claraziane/Documents/MATLAB/eeglab2021.1/plugins/dipfit5.4/standard_BESA/standard-10-5-cap385.elp';
+%else
+%    addpath('/Users/claraziane/Documents/Académique/Informatique/MATLAB/eeglab2021.1')
+%    chanStr = '/Users/claraziane/Documents/Académique/Informatique/MATLAB/eeglab2021.1/plugins/dipfit5.4/standard_BESA/standard-10-5-cap385.elp';
+%end
 pathData = ('/Users/claraziane/Library/CloudStorage/OneDrive-UniversitedeMontreal/Projets/VRTIME/DATA/');
-addpath('/Users/claraziane/Documents/Académique/Informatique/MATLAB/eeglab2021.1')
-chanStr = '/Users/claraziane/Documents/Académique/Informatique/MATLAB/eeglab2021.1/plugins/dipfit5.4/standard_BESA/standard-10-5-cap385.elp';
 
-Participants = {'Enora'}; 
+Participants = {'Thomas'}; 
 Sessions     = {'Cave'; 'VR'}; 
-Conditions   = {'Enora_Rest';  'Enora_Gait';  'Enora_ordiVR'};
+Conditions   = {'TH_Rest_Cave';  'TH_Gait_Cave';  'TH_Rest_VR'};
 
 extRoot   = sprintf('.eeg');
 extFinal  = sprintf('.set');

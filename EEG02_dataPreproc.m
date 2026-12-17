@@ -10,16 +10,26 @@ clear all;
 clc;
 
 % Declare paths
+[ret, Computer] = system('hostname');
+if strfind(Computer, '2') == 22
+    addpath('/Users/claraziane/Documents/MATLAB/eeglab2021.1/')
+    addpath('/Users/claraziane/Documents/MATLAB/bemobil-pipeline');    % Bemobil pipeline
+    addpath('/Users/claraziane/Documents/MATLAB/bemobil-pipeline/EEG_preprocessing')
+    addpath('/Users/claraziane/Documents/MATLAB/bemobil-pipeline/AMICA_processing')
+    addpath('/Users/claraziane/Documents//MATLAB/zapline-plus-main')
+else
+    addpath('/Users/claraziane/Documents/Académique/Informatique/MATLAB/eeglab2021.1')  % EEGLab
+    addpath('/Users/claraziane/Documents/Académique/Informatique/bemobil-pipeline');    % Bemobil pipeline
+    addpath('/Users/claraziane/Documents/Académique/Informatique/bemobil-pipeline/EEG_preprocessing')
+    addpath('/Users/claraziane/Documents/Académique/Informatique/bemobil-pipeline/AMICA_processing')
+    addpath('/Users/claraziane/Documents/Académique/Informatique/MATLAB/zapline-plus-main')
+end
 pathImport = '/Users/claraziane/Library/CloudStorage/OneDrive-UniversitedeMontreal/Projets/VRTIME/DATA/Processed/';
-addpath('/Users/claraziane/Documents/Académique/Informatique/MATLAB/eeglab2021.1')  % EEGLab
-addpath('/Users/claraziane/Documents/Académique/Informatique/bemobil-pipeline');    % Bemobil pipeline
-addpath('/Users/claraziane/Documents/Académique/Informatique/bemobil-pipeline/EEG_preprocessing')
-addpath('/Users/claraziane/Documents/Académique/Informatique/bemobil-pipeline/AMICA_processing')
-addpath('/Users/claraziane/Documents/Académique/Informatique/MATLAB/zapline-plus-main')
 
-Participants = {'Enora'}; 
+
+Participants = {'Thomas'}; 
 Sessions     = {'Cave'; 'VR'}; 
-Conditions   = {'Enora_Rest';  'Enora_Gait';  'Enora_ordiVR'};
+Conditions   = {'TH_Rest_Cave';  'TH_Gait_Cave';  'TH_Rest_VR'};
 
 extRoot  = '.set';
 
@@ -27,7 +37,7 @@ extRoot  = '.set';
 VRTIME_bemobil_config
 for iParticipant = 1:length(Participants)
 
-    for iSession = length(Sessions)
+    for iSession = 1%length(Sessions)
 
         pathRoot   = fullfile(pathImport, Participants{iParticipant}, Sessions{iSession}, '/EEG');
 
@@ -35,7 +45,7 @@ for iParticipant = 1:length(Participants)
             load([pathRoot '/chanReject.mat'])
         end
 
-        for iCondition = length(Conditions)
+        for iCondition = 1:2%length(Conditions)
             path2save = [pathImport '03_Preprocessing' filesep  Participants{iParticipant} filesep Sessions{iSession} filesep  Conditions{iCondition}];           
 
             % Load

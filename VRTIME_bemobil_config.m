@@ -91,7 +91,7 @@ bemobil_config.channel_locations_filename = [];
 
 % Set the whole 'bemobil_config.zaplineConfig' field to [] if no noise is present in your data (haha).
 
-bemobil_config.zaplineConfig.noisefreqs = 50; 
+bemobil_config.zaplineConfig.noisefreqs = 60; 
 
 %% AMICA Parameters
 
