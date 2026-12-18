@@ -2,8 +2,37 @@ clear;
 close all
 clc;
 
-% Add path to Psychtoolbox (only used to plat audio files at the end)
-addpath('/Users/claraziane/Documents/MATLAB/Psychtoolbox/')
+%% Make stimuli for task A
+
+% Load forest audio file
+[sndForest, Freq] = audioread('/Users/claraziane/Library/CloudStorage/OneDrive-UniversitedeMontreal/Projets/VRTIME/dataCollection/Audio/taskA/forest.wav');
+
+duration = [2, 5, 9, 2, 5, 9, 6, 15, 27, 6, 15, 27];
+
+A = 1;
+startFrame = 1;
+for iDuration = 1:length(duration)
+    
+    endFrame = startFrame+(Freq*duration(iDuration))-1;
+    if ismember(iDuration, [4 10])
+        A = A+1;
+    end
+
+    sndTemp = [];
+    sndTemp = sndForest(startFrame:endFrame,:);
+
+    % Save file
+    audiowrite(['/Users/claraziane/Library/CloudStorage/OneDrive-UniversitedeMontreal/Projets/VRTIME/dataCollection/Audio/taskA/sndForest_A' num2str(A) '_' num2str(duration(iDuration)) 's.wav'], sndTemp, Freq);
+    
+    if iDuration == length(duration)-1
+        startFrame = 240000;
+    else
+        startFrame = endFrame+1;
+    end
+
+end
+
+%% Make stimuli for task B
 
 % Make pure tones
 [sndStim, Freq] = MakeBeep(600, 0.3);
@@ -61,3 +90,4 @@ audiowrite('/Users/claraziane/Library/CloudStorage/OneDrive-UniversitedeMontreal
 % % Play audio files
 %sound(sndStim, Freq);
 %sound(sndFeedback, Freq);
+
